@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Свадьба Ильи и Анастасии</title>
+    
+    <!-- Подключение премиальных шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Слой 1: Далекие мерцающие звезды -->
+    <div class="stars-layer"></div>
+    <!-- Слой 2: Золотые созвездия -->
+    <div class="constellations"></div>
+    <!-- Слой 3: Золотая пыль (парящий эффект) -->
+    <div class="golden-dust"></div>
+
+    <main>
+        <!-- БЛОК 1: Главный экран -->
+        <section id="hero" class="section hero-section">
+            <svg class="ornament-top" viewBox="0 0 100 30" preserveAspectRatio="none">
+                <path d="M0,30 Q25,0 50,30 T100,30 V0 H0 Z" fill="#D4AF37"/>
+            </svg>
+            
+            <div class="content-wrapper">
+                <h1 class="we-getting-married">МЫ ЖЕНИМСЯ</h1>
+                <div class="names-container">
+                    <span class="name illya-name">Илья</span>
+                    <span class="ampersand">&</span>
+                    <span class="name anastasia-name">Анастасия</span>
+                </div>
+                <p class="date-text">30 августа 2026</p>
+                <p class="subtext">Мы будем счастливы разделить этот день вместе с вами</p>
+            </div>
+
+            <svg class="ornament-bottom" viewBox="0 0 100 30" preserveAspectRatio="none">
+                <path d="M0,0 Q25,30 50,0 T100,0 L100,30 L0,30 Z" fill="#D4AF37"/>
+            </svg>
+        </section>
+
+        <!-- БЛОК 2: Приглашение -->
+        <section id="invite" class="section invite-section">
+            <div class="glass-card">
+                <h2>Приглашение</h2>
+                <p>Дорогие родные и друзья!</p>
+                <p>Совсем скоро наступит один из самых важных дней нашей жизни. Мы будем счастливы видеть вас рядом и разделить этот особенный момент вместе.</p>
+            </div>
+        </section>
+
+        <!-- БЛОК 3: Таймер -->
+        <section id="countdown" class="section countdown-section">
+            <h2>До нашей свадьбы осталось</h2>
+            <div class="timer-grid">
+                <div class="timer-card glass-card"><div class="timer-value" id="days">--</div><div class="timer-label">Дни</div></div>
+                <div class="timer-card glass-card"><div class="timer-value" id="hours">--</div><div class="timer-label">Часы</div></div>
+                <div class="timer-card glass-card"><div class="timer-value" id="minutes">--</div><div class="timer-label">Минуты</div></div>
+                <div class="timer-card glass-card"><div class="timer-value" id="seconds">--</div><div class="timer-label">Секунды</div></div>
+            </div>
+        </section>
+
+        <!-- БЛОК 4: Программа дня -->
+        <section id="schedule" class="section schedule-section">
+            <h2>Программа дня</h2>
+            <div class="timeline-container">
+                <div class="timeline-item"><div class="time-point">15:30</div><div class="event-desc">Сбор гостей</div></div>
+                <div class="timeline-item"><div class="time-point">16:00</div><div class="event-desc">Начало церемонии</div></div>
+                <div class="timeline-item"><div class="time-point">17:00</div><div class="event-desc">Начало банкета</div></div>
+                <div class="timeline-item"><div class="time-point">23:00</div><div class="event-desc">Окончание мероприятия</div></div>
+            </div>
+        </section>
+
+        <!-- БЛОК 5: Место проведения -->
+        <section id="location" class="section location-section">
+            <h2>Место проведения</h2>
+            <div class="location-glass">
+                <p><strong>“Земские имения”</strong></p>
+                <p>Посёлок Поплавский</p>
+                <p>улица Земская</p>
+                <p>земельный участок 1</p>
+            </div>
+        </section>
+
+        <!-- БЛОК 6: Дресс-код -->
+        <section id="dresscode" class="section dresscode-section">
+            <h2>Дресс-код</h2>
+            <p>Будем рады видеть вас в праздничных и нарядных образах.</p>
+        </section>
+
+        <!-- БЛОК 7: RSVP -->
+        <section id="rsvp" class="section rsvp-section">
+            <div class="rsvp-card glass-card">
+                <h2>Подтверждение присутствия</h2>
+                <p>Пожалуйста, подтвердите своё присутствие до 10 августа и ответьте на несколько коротких вопросов</p>
+                <a href="https://forms.yandex.ru/u/6a42a58e84227c4e5842ad5e" target="_blank" class="btn-premium">
+                    ПОДТВЕРДИТЬ ПРИСУТСТВИЕ
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
