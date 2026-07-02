@@ -1,0 +1,143 @@
+/* --- ЦВЕТОВАЯ ПАЛИТРА (БЕЗ ЖЕЛТОГО В ФОНЕ) --- */
+:root {
+    --bg-black: #02040d;
+    --bg-navy: #0a122e;
+    --gold-primary: #D4AF37;
+    --gold-soft: #E6C88A;
+    --cream-gold: #F9E79F;
+    --star-color: rgba(255, 255, 255, 0.9);
+    --glass-bg: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(218, 175, 55, 0.25);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: radial-gradient(ellipse at top, var(--bg-navy), var(--bg-black));
+    color: var(--gold-soft);
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+.section { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; position: relative; }
+.content-wrapper { text-align: center; z-index: 10; max-width: 900px; }
+
+/* --- СЛОЙ 1: ЗВЕЗДЫ (Белое мерцание) --- */
+.stars-layer {
+    position: fixed; inset: 0; pointer-events: none; z-index: -3;
+    background-image: 
+        radial-gradient(circle at 20% 30%, var(--star-color) 1px, transparent 2px),
+        radial-gradient(circle at 80% 20%, var(--star-color) 1px, transparent 2px);
+    animation: twinkle 6s infinite ease-in-out;
+}
+@keyframes twinkle { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+/* --- СЛОЙ 2: СОЗВЕЗДИЯ (Золото) --- */
+.constellations {
+    position: fixed; inset: 0; pointer-events: none; z-index: -2;
+    background-image: 
+        linear-gradient(45deg, transparent 48%, var(--gold-primary) 50%, transparent 52%) no-repeat,
+        linear-gradient(-45deg, transparent 48%, var(--gold-primary) 50%, transparent 52%) no-repeat;
+    background-size: 300px 300px, 250px 250px;
+    background-position: top 10% left 10%, bottom 10% right 10%;
+    box-shadow: 10vw 15vh 0 2px rgba(218, 175, 55, 0.6), 85vw 80vh 0 2px rgba(218, 175, 55, 0.6);
+}
+
+/* --- СЛОЙ 3: ЗОЛОТАЯ ПЫЛЬ --- */
+.golden-dust {
+    position: fixed; inset: 0; pointer-events: none; z-index: -1;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(218, 175, 55, 0.12), transparent 3%),
+        radial-gradient(circle at 70% 10%, rgba(218, 175, 55, 0.08), transparent 2%);
+    animation: float-pdust 30s linear infinite;
+}
+@keyframes float-pdust { 0% { transform: translateY(0); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0); } }
+
+/* --- ГЛАВНЫЙ ЭКРАН (HERO) --- */
+.hero-section .content-wrapper h1 {
+    font-family: 'Cinzel', serif; font-size: clamp(2rem, 10vw, 4rem); letter-spacing: 4px;
+    color: var(--gold-primary); margin-bottom: 1rem;
+    text-shadow: 0 0 20px var(--gold-primary), 0 0 40px var(--gold-primary);
+}
+.names-container { display: flex; justify-content: center; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
+.name { 
+    font-family: 'Great Vibes', cursive; 
+    font-size: clamp(5rem, 25vw, 12rem); 
+    color: var(--gold-primary); line-height: 1;
+    text-shadow: 0 0 30px var(--gold-primary), 0 0 60px var(--gold-primary);
+    filter: drop-shadow(0 0 15px rgba(218, 175, 55, 0.5));
+    animation: fadeInUp 1.5s ease-out forwards; opacity: 0; transform: translateY(30px);
+}
+.anastasia-name { animation-delay: 0.3s; }
+.ampersand { font-size: clamp(3rem, 15vw, 6rem); color: var(--gold-primary); }
+.date-text { font-size: clamp(1.5rem, 5vw, 2.5rem); color: var(--cream-gold); margin-bottom: 1rem; }
+.subtext { font-size: 1.2rem; max-width: 600px; margin: 0 auto; color: var(--gold-soft); }
+@keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+/* Орнаменты SVG */
+.ornament-top, .ornament-bottom { width: 100%; height: 50px; position: absolute; left: 0; }
+.ornament-top { top: 0; } .ornament-bottom { bottom: 0; transform: scaleY(-1); }
+
+/* СТЕКЛЯННЫЕ КАРТОЧКИ (Glassmorphism) */
+.glass-card, .rsvp-card, .location-glass {
+    backdrop-filter: blur(12px) saturate(180%);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px; padding: 3rem 2rem;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1), inset 0 0 20px rgba(218, 175, 55, 0.1);
+    position: relative; overflow: hidden;
+}
+.glass-card::before {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(218, 175, 55, 0.1) 90deg, transparent 180deg, rgba(218, 175, 55, 0.1) 270deg, transparent 360deg);
+    animation: rotate 15s linear infinite; opacity: 0.3; pointer-events: none;
+}
+@keyframes rotate { from {transform: rotate(0deg);} to {transform: rotate(360deg);} }
+
+/* ТАЙМЕР */
+.countdown-section .timer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.timer-card { display: flex; flex-direction: column; align-items: center; padding: 1.5rem 1rem; }
+.timer-value { font-family: 'Cinzel', serif; font-size: 2.5rem; font-weight: 700; color: var(--gold-primary); }
+.timer-label { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gold-soft); }
+
+/* ПРОГРАММА ДНЯ (Timeline) */
+.timeline-container { position: relative; max-width: 800px; margin: 2rem auto 0; padding-left: 30px; }
+.timeline-container::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--gold-primary), transparent); }
+.timeline-item { position: relative; margin-bottom: 3rem; padding-left: 40px; opacity: 0; transform: translateX(-30px); transition: all 0.6s ease; }
+.timeline-item.show { opacity: 1; transform: translateX(0); }
+.timeline-item::before { content: ''; position: absolute; left: -36px; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--gold-primary); border: 3px solid var(--bg-black); }
+.time-point { font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--gold-primary); margin-bottom: 0.5rem; }
+.event-desc { font-size: 1.1rem; }
+
+/* АДАПТИВНОСТЬ */
+@media (max-width: 768px) {
+    .names-container { flex-direction: column; gap: 0.5rem; }
+    .name { font-size: clamp(4rem, 40vw, 8rem); }
+    .timeline-container { padding-left: 0; text-align: center; }
+    .timeline-container::before { display: none; }
+    .timeline-item { padding-left: 0; }
+    .timer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Мобильные устройства (iPhone / Android) */
+@media (max-width: 480px) {
+    body { padding: 1rem; }
+    .section { padding: 1.5rem 0.5rem; }
+    .glass-card, .rsvp-card { padding: 2rem 1rem; }
+    .name { font-size: clamp(3.5rem, 50vw, 6rem); }
+    .we-getting-married { font-size: clamp(1.8rem, 10vw, 2.5rem); }
+}
+
+/* КНОПКА RSVP */
+.btn-premium {
+    display: inline-block; margin-top: 1.5rem; padding: 1.2rem 3rem;
+    background: linear-gradient(135deg, #D4AF37, #B8992F);
+    color: #02040d; font-weight: 700; text-decoration: none; border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(218, 175, 55, 0.4), 0 0 0 0 rgba(218, 175, 55, 0.7);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: perspective(1000px) rotateX(0deg);
+}
+.btn-premium:hover {
+    transform: perspective(1000px) rotateX(10deg);
+    box-shadow: 0 8px 25px rgba(218, 175, 55, 0.6), 0 0 30px rgba(218, 175, 55, 0.8);
+}
